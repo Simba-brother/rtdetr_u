@@ -4,6 +4,9 @@ from ultralytics import RTDETR
 from small_utils import label_replace,read_yaml
 from pathlib import Path
 
+# from ultralytics.nn.modules.head
+# from ultralytics.models.rtdetr.predict
+
 def main():
     # 从注入故障训练得到的检查点加载权重做重训练
     model = RTDETR(resume_model_pt)

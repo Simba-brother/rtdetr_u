@@ -4,8 +4,8 @@ import time
 from ultralytics import RTDETR
 from small_utils import label_replace,read_yaml
 from small_utils import get_cost_time
-
-
+# from ultralytics.nn.modules.head
+# from ultralytics.models.rtdetr.predict
 def main():    
     model = RTDETR("rtdetr-l.pt")
     train_labels_dir = f"{exp_data_root}/fault_inject/{inject_ratio}/{dataset_name}/yolo_format/labels_train"
