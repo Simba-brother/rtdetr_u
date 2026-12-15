@@ -35,14 +35,14 @@ if __name__ == "__main__":
     inject_ratio = 0.1
     retrain_epoch = 25
     device_ids = [0] 
-    method_name_list = ["ours","datactive","objectlab","deepgini","entropy","margin","loss"]
+    method_name_list = ["datactive","objectlab","deepgini","entropy","margin","loss"] # ["ours","datactive","objectlab","deepgini","entropy","margin","loss"]
     dataset_name_list = ["voc","kitti","visdrone"]
     repeat_ids = list(range(2,11))
     
     for method_name in method_name_list:
         for dataset_name in dataset_name_list:
             if dataset_name == "visdrone":
-                batch_size = 32
+                batch_size = 16
             else:
                 batch_size = 64
             for repeat_id in repeat_ids:
