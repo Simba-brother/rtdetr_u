@@ -30,10 +30,11 @@ if __name__ == "__main__":
         _myresult[dataset_name] = {}
         for method_name in method_name_list:
             _myresult[dataset_name][method_name] = {}
-            for repeat_id in range(repeat_ids):
+            for repeat_id in repeat_ids:
                 model_path = exp_data_root / "retrained_models" / method_name / dataset_name / "rtdetr" / str(inject_ratio) / f"repeat_{repeat_id}" / "weights" / "best.pt"
                 map50 = main()
                 _myresult[dataset_name][method_name][repeat_id] = map50
+                print(f"{dataset_name}|{method_name}|{repeat_id}|完成")
     with open("map0.5_eval.json", "w", encoding="utf-8") as f:
         json.dump(_myresult, f, ensure_ascii=False, indent=4)
     print("全部结束，结果保存在:map0.5_eval.json")
